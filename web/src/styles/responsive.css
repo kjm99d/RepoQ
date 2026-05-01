@@ -1,0 +1,211 @@
+/* Breakpoints (canonical values — keep in sync with @media queries in dashboard.css):
+ *   --bp-md: 720px   /  mobile-to-tablet boundary
+ *   --bp-lg: 940px   /  tablet-to-narrow-desktop
+ *   --bp-xl: 1180px  /  narrow-to-wide-desktop
+ *
+ * Note: CSS @media queries cannot reference custom properties.
+ * JS access: getComputedStyle(document.documentElement).getPropertyValue('--bp-md')
+ * TS access: import { BREAKPOINTS } from './breakpoints'
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  /* override author animations to honour user accessibility preference */
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+.admin-tabs {
+  margin-bottom: 4px;
+  overflow: visible;
+}
+.admin-tabs button:first-child {
+  font-weight: 950;
+}
+
+@media (max-width: 1180px) {
+  .system-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Touch target helper — keeps pointer targets at the 44px accessibility baseline */
+.btn--touch {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile drawer */
+.mobile-appbar {
+  display: none;
+}
+
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 200;
+  animation: drawerBackdropIn 200ms ease forwards;
+}
+.mobile-drawer-backdrop.closing {
+  animation: drawerBackdropOut 250ms ease forwards;
+}
+
+@keyframes drawerBackdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes drawerBackdropOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(320px, 85vw);
+  background: var(--surface, #fff);
+  z-index: 201;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  animation: drawerSlideIn 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+}
+.mobile-drawer.closing {
+  animation: drawerSlideOut 250ms cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+}
+
+@keyframes drawerSlideIn {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes drawerSlideOut {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+.mobile-drawer__close {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px 12px;
+}
+
+.mobile-drawer__content {
+  flex: 1;
+  padding: 0 0 24px;
+}
+
+@media (max-width: 720px) {
+  .admin-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-tabs button {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .system-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .connection-summary,
+  .metric-grid,
+  .connection-action-help {
+    grid-template-columns: 1fr;
+  }
+
+  .empty-state-card {
+    justify-items: stretch;
+    padding: 20px;
+    text-align: left;
+  }
+
+  .empty-state-card p,
+  .repo-empty-help {
+    max-width: none;
+    text-align: left;
+  }
+
+  .empty-state-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .empty-state-actions button {
+    width: 100%;
+  }
+
+  .repo-empty-card {
+    min-height: 0;
+  }
+
+  .mobile-appbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    height: 52px;
+    background: var(--surface, #fff);
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-shrink: 0;
+  }
+
+  .mobile-appbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mobile-appbar__title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-appbar__hamburger {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    color: inherit;
+    font-size: 1.25rem;
+  }
+
+  /* Hide the desktop sidebar on mobile */
+  .app-shell > aside {
+    display: none;
+  }
+
+  /* Make the workspace full-width on mobile */
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .app-shell .workspace {
+    width: 100%;
+  }
+}

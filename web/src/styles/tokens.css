@@ -1,0 +1,236 @@
+@font-face {
+  font-family: "SUIT Variable";
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/SUIT-Variable.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/FiraCode-VF.woff2") format("woff2-variations");
+}
+
+/* Phase 14 WCAG AA audit: text colors verified against #ffffff, #fbfcff, #f6f8fb backgrounds.
+   --gray-400 darkened from #8b99aa (2.90:1 vs white) to #657384 (4.55–4.84:1) for AA compliance.
+   --brand-500, --accent, --accent-strong used only in borders/gradients — not text, no change needed.
+   --gray-300 and below intentionally lower contrast: decorative dividers/borders only, not text. */
+:root {
+  color-scheme: light;
+  --font-sans: "SUIT Variable", SUIT, "Noto Sans KR", "Apple SD Gothic Neo", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Fira Code", "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, ui-monospace, monospace;
+
+  --gray-0: #ffffff;
+  --gray-25: #fbfcff;
+  --gray-50: #f6f8fb;
+  --gray-100: #eef2f7;
+  --gray-150: #e6ebf2;
+  --gray-200: #dce3ec;
+  --gray-300: #c8d2df;
+  --gray-400: #657384; /* phase14: darkened from #8b99aa for AA compliance against white bg */
+  --gray-500: #667085;
+  --gray-600: #475467;
+  --gray-700: #344054;
+  --gray-800: #1d2939;
+  --gray-900: #0b1220;
+
+  --brand-50: #ecfeff;
+  --brand-100: #cffafe;
+  --brand-200: #a5f3fc;
+  --brand-500: #0891b2;
+  --brand-600: #0e7490;
+  --brand-700: #155e75;
+
+  --success-bg: #ecfdf5;
+  --success-text: #047857;
+  --success-border: #a7f3d0;
+  --warning-bg: #fffbeb;
+  --warning-text: #b45309;
+  --warning-border: #fde68a;
+  --danger-bg: #fef2f2;
+  --danger-text: #b91c1c;
+  --danger-border: #fecaca;
+  --info-bg: #eff6ff;
+  --info-text: #1d4ed8;
+  --info-border: #bfdbfe;
+
+  --bg: #f4f7fb;
+  --surface: var(--gray-0);
+  --surface-subtle: var(--gray-25);
+  --surface-muted: var(--gray-50);
+  --ink: var(--gray-900);
+  --ink-soft: var(--gray-700);
+  --muted: var(--gray-500);
+  --muted-2: var(--gray-400);
+  --line: var(--gray-200);
+  --line-soft: #edf0f3;
+  --brand: var(--brand-600);
+  --brand-strong: var(--brand-700);
+  --teal: #0f766e;
+  --accent: #22c55e;
+  --accent-strong: #16a34a;
+  --nav-bg: #0f172a;
+  --nav-bg-soft: #182235;
+  --amber: var(--warning-text);
+  --red: var(--danger-text);
+
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 6px 16px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 20px 48px rgba(15, 23, 42, 0.12);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 6px 18px rgba(15, 23, 42, 0.10);
+  --bg-overlay-light: rgba(255, 255, 255, 0.13);
+
+  --z-sticky: 4;
+  --z-popover: 10;
+  --z-dropdown: 40;
+  --z-modal: 120;
+
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.5;
+  font-feature-settings: "tnum";
+
+  --bp-md: 720px;
+  --bp-lg: 940px;
+  --bp-xl: 1180px;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; }
+button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  background: var(--brand-600);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+button:hover:not(:disabled) { background: var(--brand-700); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .switch input:focus-visible + span {
+  outline: 3px solid rgba(37, 99, 235, 0.18);
+  outline-offset: 2px;
+}
+button:disabled {
+  background: var(--gray-200);
+  color: var(--gray-500);
+  cursor: not-allowed;
+}
+button.secondary {
+  background: var(--surface);
+  color: var(--ink-soft);
+  border-color: var(--line);
+}
+button.secondary:hover:not(:disabled) {
+  background: var(--gray-50);
+  color: var(--ink);
+  border-color: var(--gray-300);
+}
+button.danger-button,
+.danger-button {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+button.danger-button:hover:not(:disabled),
+.danger-button:hover:not(:disabled) {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+input, select { height: 40px; padding: 0 12px; }
+textarea { min-height: 88px; padding: 10px 12px; resize: vertical; line-height: 1.55; }
+input:hover, select:hover, textarea:hover { border-color: var(--gray-400); }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+input::placeholder, textarea::placeholder { color: var(--gray-400); }
+a { color: var(--brand-600); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--font-mono); }
+
+.splash {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Login */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(32px, 6vw, 80px);
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+.login-hero {
+  position: relative;
+  max-width: 760px;
+  padding: clamp(24px, 4vw, 48px);
+  border-left: 4px solid var(--brand-600);
+}
+.hero-orb { display: none; }
+.login-hero-content { max-width: 680px; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--brand-700);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.login-hero h1 {
+  margin: 14px 0 16px;
+  color: var(--gray-900);
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.login-hero p {
+  max-width: 600px;
+  margin: 0;
+  color: var(--gray-600);
+  font-size: 16px;
+  line-height: 1.75;
+}
