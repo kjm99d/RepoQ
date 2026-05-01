@@ -19,6 +19,10 @@ RepoQ는 Azure DevOps 또는 GitHub 저장소를 동기화한 뒤, 사용자가 
 
 > 한 줄 요약: **CS/TS/개발/운영 조직이 “어느 브랜치 기준으로, 어떤 코드 근거로, 왜 그런 답변이 나왔는지”를 추적 가능한 형태로 묻고 답하는 도구**입니다.
 
+<p align="center">
+  <img alt="RepoQ 가이드 투어 — 로그인, Q&A 빈 상태, 대시보드, 관리자 탭" src="./docs/repoq-tour.gif" width="780">
+</p>
+
 ---
 
 ## 목차

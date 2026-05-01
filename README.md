@@ -19,6 +19,10 @@ RepoQ syncs Azure DevOps or GitHub repositories and lets users ask questions aga
 
 > One-liner: **a tool for CS/TS/dev/ops teams to ask "based on which branch, with what code evidence, and why" — and to keep an auditable record of every answer.**
 
+<p align="center">
+  <img alt="RepoQ guided tour — login, Q&A empty state, dashboard, and admin tabs" src="./docs/repoq-tour.gif" width="780">
+</p>
+
 ---
 
 ## Table of Contents
