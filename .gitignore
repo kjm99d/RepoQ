@@ -1,0 +1,22 @@
+repoq
+repoq.exe
+.repoq.key
+*.exe
+*.exe~
+audit.log
+sessions.json
+.codex/
+.local/
+.omc/
+.omx/
+*.db
+*.db-shm
+*.db-wal
+web/node_modules/
+web/dist/
+.repoq-workspaces/
+
+# Playwright e2e artifacts
+web/test-results/
+web/playwright-report/
+web/playwright/.cache/
